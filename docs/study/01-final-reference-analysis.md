@@ -241,8 +241,8 @@ description: 언제 이 스킬을 써야 하는지 한두 문장 (Claude가 이�
 - **기능표** `docs/feature-roadmap.md`: 서비스 → 서브시스템 → 세부 동작 한 행. ✅는 "구현 PR이 병합되고 그 PR의 `Required CI`가 성공"일 때만.
 - **유스케이스·요구사항·WBS**를 코드보다 먼저 작성(첫날 커밋들).
 
-market-board 대응: README의 기능 표가 이미 기능표 역할을 합니다. `docs/decisions.md`만 추가하면 충분합니다.
-(예: "DEC-01 상품 삭제 시 채팅 기록 보존 방식" — README의 '추가 고려사항'이 바로 결정이 필요한 항목입니다.)
+market-board 대응: design.md의 기능 표가 이미 기능표 역할을 합니다. `docs/decisions.md`만 추가하면 충분합니다.
+(예: "DEC-01 상품 삭제 시 채팅 기록 보존 방식" — design.md의 '추가 고려사항'이 바로 결정이 필요한 항목입니다.)
 
 ---
 
@@ -353,5 +353,5 @@ docker manifest inspect "$image:tree-$tree" && continue
 | `develop` 브랜치·개발/시연 서버 2개 | 1인 프로젝트. `main` 하나 |
 | graphify 우선 검색 훅 | 코드가 작을 때는 이득이 적음 (커지면 재검토) |
 | ponytail 스킬 저장소 포함 | 이미 전역으로 설치되어 있음 |
-| 유스케이스·WBS 등 대형 문서 체계 | README 설계로 충분. 결정 기록만 추가 |
+| 유스케이스·WBS 등 대형 문서 체계 | design.md 설계로 충분. 결정 기록만 추가 |
 | 수백 줄짜리 CI 선택기(`ci.py`) | `paths` 필터와 집계 job이면 충분 |

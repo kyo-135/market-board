@@ -18,7 +18,7 @@
 > STEP 1에서 루트 [`CLAUDE.md`](../../CLAUDE.md)의 "1. 세션 진행 규칙"으로 옮겼습니다. 규칙을 고칠 때는 CLAUDE.md만 고칩니다.
 > (Claude Code는 세션 시작 시 CLAUDE.md를 자동으로 읽으므로 프롬프트에 적지 않아도 적용됩니다.)
 
-## 앱 개발(README 1~7단계)과의 순서
+## 앱 개발(design.md 추천 개발 순서 1~7단계)과의 순서
 
 인프라 STEP은 `/api/health` 하나만 있어도 진행할 수 있습니다. 추천 순서:
 
@@ -26,7 +26,7 @@
 STEP 1~3  (저장소·구조·DB 기반)       ← 지금 바로
   └ STEP 1.5 (Claude Code 훅·스킬)     ← STEP 1 직후. 이후 모든 세션이 훅의 도움을 받음
 STEP 4~6  (Docker·Compose·CI)          ← 지금 바로, 앱 기능 개발과 병행 시작
-  └ 앱 README 2~4단계 (DB 조회, 인증, 상품 CRUD) 개발
+  └ 앱 design.md 2~4단계 (DB 조회, 인증, 상품 CRUD) 개발
 STEP 7~10 (이미지 발행·k8s·Helm·Argo)  ← 로그인+상품 CRUD가 동작한 뒤 (배포할 게 있어야 재미있음)
 STEP 11   (선택: Ingress·백업·클라우드)
 ```
@@ -128,7 +128,7 @@ docs/study/ROADMAP.md 의 STEP 1을 진행해줘. ROADMAP의 "세션 진행 규�
    - 브랜치 `<type>/<영문-소문자-설명>`, 커밋 `<type>: <한국어 설명>` (type 목록 확정. 예: feat, fix, docs, refactor, test, chore, build, ci, infra)
    - 이슈 → 브랜치 → PR(본문 `Closes #n`) → 사용자 확인 후 병합. `main` 직접 푸시는 확인 필요.
    - CLAUDE.md 4장 명명 규칙의 브랜치·커밋 줄을 위 형식과 **일치**시킨다(훅 정규식과 문서가 다르면 안 됨).
-2. **`docs/decisions.md`** 만들기: `| ID | 결정 | 상태 |` 표. DEC-01 = Git 규칙. README의 "상품 삭제 후 채팅 기록 보존"처럼 미정인 항목은 "미정"으로 등록.
+2. **`docs/decisions.md`** 만들기: `| ID | 결정 | 상태 |` 표. DEC-01 = Git 규칙. design.md의 "상품 삭제 후 채팅 기록 보존"처럼 미정인 항목은 "미정"으로 등록.
    CLAUDE.md에 "문서에 없는 정책은 임의로 정하지 않고 묻는다. 정하면 decisions.md에 기록한다" 추가.
 3. **`.claude/hooks/guard.py`** (Python 표준 라이브러리만) — 참고 레포 `guard.py`를 Claude 전용으로 줄인 버전
    - `PreToolUse`(Bash): 브랜치 이름·커밋 메시지 형식 위반 **차단**, `.env` `git add` **차단**,
@@ -232,7 +232,7 @@ docs/study/ROADMAP.md 의 STEP 2를 진행해줘. ROADMAP의 "세션 진행 규�
 **할 일**
 1. 로컬 PostgreSQL 하나만 Docker로 띄우기 (STEP 5에서 compose로 흡수 예정):
    `docker run -d --name mb-pg -e POSTGRES_PASSWORD=... -p 127.0.0.1:5432:5432 -v mb-pg-data:/var/lib/postgresql/data postgres:17`
-2. SQLAlchemy 모델 작성: 우선 `User`, `Product` 두 개. README의 제약조건(UNIQUE, CHECK price ≥ 0, status 제한)을 DB 제약으로 표현.
+2. SQLAlchemy 모델 작성: 우선 `User`, `Product` 두 개. design.md의 제약조건(UNIQUE, CHECK price ≥ 0, status 제한)을 DB 제약으로 표현.
 3. Alembic 초기화(`backend/alembic/`), `env.py`가 앱 설정의 `DATABASE_URL`과 모델 metadata를 읽게 설정.
    `alembic revision --autogenerate -m "create user and product"` → **생성된 파일을 반드시 읽고 검토** → `alembic upgrade head`.
 4. 시드 데이터: `backend/scripts/seed.py` (여러 번 실행해도 중복 안 생기게 — 멱등성).
@@ -240,7 +240,7 @@ docs/study/ROADMAP.md 의 STEP 2를 진행해줘. ROADMAP의 "세션 진행 규�
    (SQLite로 대체하지 않기 — 참고 레포가 H2를 금지한 이유와 같음)
 6. CLAUDE.md에 migration 규칙 추가: 파일 수정 금지, 새 revision 추가, autogenerate 결과 검토 필수, 데이터 삭제 migration은 승인 필요.
 7. ➕ 참고 레포 2: 실제 DB를 쓰는 테스트에는 `@pytest.mark.integration`을 붙인다(로컬 기본 실행에서 빠지고 CI에서 실행).
-   README 설계 중 정해지지 않은 정책(삭제 방식 등)을 모델에 반영해야 하면 `docs/decisions.md`에 DEC로 기록한다.
+   design.md 설계 중 정해지지 않은 정책(삭제 방식 등)을 모델에 반영해야 하면 `docs/decisions.md`에 DEC로 기록한다.
 
 **검증**
 ```powershell
@@ -258,7 +258,7 @@ cd backend; uv run pytest -m integration
 docs/study/ROADMAP.md 의 STEP 3을 진행해줘. ROADMAP의 "세션 진행 규칙"대로 구현하면서 설명해줘.
 참고: 분석 문서 9장 ①.
 - PostgreSQL 컨테이너를 띄우고 psql로 접속해 보는 것부터 시작해줘. 자주 쓸 psql 명령(\l, \dt, \d 테이블)도 알려줘.
-- README 설계의 User, Product를 SQLAlchemy 모델로 작성하고, 각 Column과 제약조건이 설계 표의 어느 줄에 해당하는지 대응표로 보여줘.
+- design.md 설계의 User, Product를 SQLAlchemy 모델로 작성하고, 각 Column과 제약조건이 설계 표의 어느 줄에 해당하는지 대응표로 보여줘.
 - Alembic을 설정하고, autogenerate로 생긴 migration 파일을 한 줄씩 해석해줘.
   upgrade / downgrade를 실제로 실행하고 psql에서 테이블이 생겼다 사라지는 걸 보여줘.
 - "이미 적용된 migration은 수정 금지" 규칙이 왜 필요한지 실제로 일어날 수 있는 사고 시나리오로 설명해줘.
@@ -318,7 +318,7 @@ docs/study/ROADMAP.md 의 STEP 4를 진행해줘. ROADMAP의 "세션 진행 규�
    - `migrate`: backend 이미지로 `alembic upgrade head` 한 번 실행하고 종료하는 서비스 (`depends_on: db: service_healthy`).
    - `backend`: `depends_on: migrate: {condition: service_completed_successfully}`, `DATABASE_URL`은 `${…:?}`로 필수 처리.
    - `frontend`: `127.0.0.1:8080:80`, backend에 의존.
-   - 업로드 이미지 폴더용 volume (README의 이미지 업로드 기능 대비).
+   - 업로드 이미지 폴더용 volume (design.md의 이미지 업로드 기능 대비).
 2. STEP 3에서 띄운 단독 컨테이너(`mb-pg`) 데이터를 옮길지 결정. 옮긴다면 `pg_dump` → `pg_restore` (분석 문서 9장 ④).
 3. 시드 실행 방법을 README에 기록.
 4. CLAUDE.md 검증 표에 `docker compose config --quiet`, `docker compose up --build` 추가.

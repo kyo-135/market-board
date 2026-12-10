@@ -1,3 +1,7 @@
+# market-board 설계
+
+> 기획 원본. STEP 1에서 README에서 옮겨 왔습니다. 실행 방법·현재 상태는 [README](../README.md)를 보세요.
+
 ## 서비스 목적
 Market Board는 개인 간 중고 물품 거래를 지원하는 웹 기반 게시판 서비스입니다.
 
