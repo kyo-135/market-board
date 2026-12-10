@@ -41,7 +41,7 @@ Copy-Item .env.example .env   # 그다음 .env에 실제 값을 채웁니다 (�
 | 기획 | 완료 — [docs/design.md](docs/design.md) |
 | 백엔드 | 아직 없음. FastAPI로 시작했던 시험 코드(`backend/app/database.py`, `requirements.txt`)만 남아 있음 |
 | 프론트엔드 | 아직 없음 |
-| 인프라 | STEP 1 진행 중 (규칙서, 환경변수 예시, Git 규칙) |
+| 인프라 | STEP 1 완료 (규칙서, 환경변수 예시, GitHub flow). 다음은 STEP 1.5 (Claude Code 훅·스킬) |
 
 **알려진 문제**
 - 백엔드를 FastAPI에서 Kotlin + Spring Boot로 바꾸기로 했습니다(2026-12-10). 남아 있는 Python 시험 코드는 STEP 2에서 Spring Boot 프로젝트로 교체하며 삭제합니다.
