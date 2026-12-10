@@ -108,6 +108,9 @@ backend/app/
 - **새 production 의존성 추가는 먼저 묻는다**: 이유와 대안을 설명한 뒤 승인받고 추가.
 - **`main`에 직접 커밋·푸시 금지** (GitHub flow): 작업 전 현재 브랜치가 `main`이 아닌지 확인한다.
   `main`에서 작업 브랜치를 따서 커밋하고, PR로 `main`에 병합한다. `main`은 항상 동작하는 상태로 유지한다.
+  - **예외 (STEP 6 전까지만)**: 문서(`*.md`)와 저장소 기반 파일(`.gitignore`, `.gitattributes`, `.env.example`)만 바꾸는 커밋은
+    사용자가 확인하면 `main`에 직접 푸시해도 된다. 코드(`backend/`, `frontend/` 등)는 예외 없이 브랜치 → PR.
+    STEP 6에서 `main` 보호를 켜면 이 예외는 삭제한다.
 
 ## 6. 변경 범위별 검증
 

@@ -370,6 +370,7 @@ docs/study/ROADMAP.md 의 STEP 5를 진행해줘. ROADMAP의 "세션 진행 규�
    - `compose` job: `docker compose up --build -d` → `curl /api/health/db` → 실패 시 로그 출력 → `down -v`
 2. Actions 버전 고정(최소 메이저 태그, 가능하면 커밋 SHA + 주석).
 3. GitHub에서 `main` 브랜치 보호: PR 필수 + 위 job들을 required check로 지정.
+   보호를 켠 뒤 CLAUDE.md 5절의 "main 직접 푸시 예외 (STEP 6 전까지만)"를 삭제.
 4. 일부러 테스트를 깨뜨린 PR을 올려 CI가 막는지 확인.
 5. ➕ 참고 레포 2: **`Required CI` 집계 job** — `needs: [backend, frontend, compose]`, `if: always()`에서 각 결과가
    `success` 또는 "의도한 skip"인지 검사. 브랜치 보호에는 **이것 하나만** 필수 체크로 등록.
