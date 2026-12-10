@@ -6,7 +6,7 @@
 
 - **목적**: 인증·인가, CRUD, URL 라우팅, DB 관계 설계 같은 웹 서비스의 기본 동작을 직접 구현해 보고,
   같은 앱을 Docker → CI → Kubernetes → GitOps 순서로 배포하며 인프라를 익히는 학습 프로젝트입니다.
-- **구성**: React(프론트엔드) → FastAPI(백엔드) → PostgreSQL, 인증은 JWT.
+- **구성**: React(프론트엔드) → Kotlin + Spring Boot(백엔드, Spring Data JPA·Flyway) → PostgreSQL, 인증은 JWT.
 
 | 문서 | 내용 |
 |---|---|
@@ -16,15 +16,21 @@
 
 ## 실행 방법
 
-> 아직 실행할 서버가 없습니다. `GET /api/health`가 생기는 STEP 2에서 서버 실행 방법을 추가합니다.
-> 지금은 개발 환경 준비까지만 할 수 있습니다. (Windows PowerShell 기준)
+> 아직 실행할 서버가 없습니다. Spring Boot 프로젝트와 `GET /api/health`가 생기는 STEP 2에서 실행 방법을 추가합니다.
+
+필요한 도구 (STEP 2부터): JDK 21, Node.js, Docker Desktop. 설치 여부는 PowerShell에서 확인합니다.
+
+```powershell
+java -version
+node -v
+docker --version
+```
+
+저장소 받기와 환경변수 준비:
 
 ```powershell
 git clone https://github.com/kyo-135/market-board.git
 cd market-board
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
 Copy-Item .env.example .env   # 그다음 .env에 실제 값을 채웁니다 (커밋되지 않음)
 ```
 
@@ -33,9 +39,9 @@ Copy-Item .env.example .env   # 그다음 .env에 실제 값을 채웁니다 (�
 | 영역 | 상태 |
 |---|---|
 | 기획 | 완료 — [docs/design.md](docs/design.md) |
-| 백엔드 | DB 연결 코드(`backend/app/database.py`)만 있음 |
+| 백엔드 | 아직 없음. FastAPI로 시작했던 시험 코드(`backend/app/database.py`, `requirements.txt`)만 남아 있음 |
 | 프론트엔드 | 아직 없음 |
 | 인프라 | STEP 1 진행 중 (규칙서, 환경변수 예시, Git 규칙) |
 
 **알려진 문제**
-- `requirements.txt`에 `sqlalchemy`, `python-dotenv`, PostgreSQL 드라이버, `uvicorn`이 빠져 있습니다. STEP 2에서 `backend/pyproject.toml` + `uv.lock`으로 바꿉니다.
+- 백엔드를 FastAPI에서 Kotlin + Spring Boot로 바꾸기로 했습니다(2026-12-10). 남아 있는 Python 시험 코드는 STEP 2에서 Spring Boot 프로젝트로 교체하며 삭제합니다.

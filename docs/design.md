@@ -27,42 +27,42 @@ Market Board는 개인 간 중고 물품 거래를 지원하는 웹 기반 게�
 
 ## 필요한 페이지 / URL 목록
 
-### 1. React 페이지 URL 및 FastAPI 엔드포인트
+### 1. React 페이지 URL 및 API 엔드포인트
 
-| 페이지 | React URL | HTTP Method | FastAPI 엔드포인트 | 주요 기능 |
+| 페이지 | React URL | HTTP Method | API 엔드포인트 | 주요 기능 |
 |---|---|---|---|---|
 | 메인 | `/` | GET | `/api/products` | 상품 목록 조회 및 검색 |
 | 회원가입 | `/register/` | POST | `/api/auth/register` | 회원 생성 |
 | 로그인 | `/login/` | POST | `/api/auth/login` | 사용자 인증 및 JWT 발급 |
 | 로그아웃 | `/logout/` | POST (선택) | `/api/auth/logout` | Refresh Token 무효화 등 서버 측 로그아웃 처리 |
 | 상품 등록 | `/products/new/` | POST | `/api/products` | 상품 생성 |
-| 상품 상세 | `/products/:productId/` | GET | `/api/products/{product_id}` | 상품 상세 조회 |
-| 상품 수정 | `/products/:productId/edit/` | GET | `/api/products/{product_id}` | 기존 상품 정보 불러오기 |
-| 상품 수정 | `/products/:productId/edit/` | PATCH | `/api/products/{product_id}` | 상품 정보 및 거래 상태 수정 |
-| 상품 삭제 | `/products/:productId/delete/` | DELETE | `/api/products/{product_id}` | 상품 삭제 처리 |
+| 상품 상세 | `/products/:productId/` | GET | `/api/products/{productId}` | 상품 상세 조회 |
+| 상품 수정 | `/products/:productId/edit/` | GET | `/api/products/{productId}` | 기존 상품 정보 불러오기 |
+| 상품 수정 | `/products/:productId/edit/` | PATCH | `/api/products/{productId}` | 상품 정보 및 거래 상태 수정 |
+| 상품 삭제 | `/products/:productId/delete/` | DELETE | `/api/products/{productId}` | 상품 삭제 처리 |
 | 내 상품 | `/my/products/` | GET | `/api/users/me/products` | 내가 등록한 상품 목록 |
 | 관심 상품 | `/wishes/` | GET | `/api/users/me/wishes` | 찜한 상품 목록 |
-| 댓글 수정 | `/comments/:commentId/edit/` | GET | `/api/comments/{comment_id}` | 기존 댓글 조회 |
-| 댓글 수정 | `/comments/:commentId/edit/` | PATCH | `/api/comments/{comment_id}` | 댓글 내용 수정 |
+| 댓글 수정 | `/comments/:commentId/edit/` | GET | `/api/comments/{commentId}` | 기존 댓글 조회 |
+| 댓글 수정 | `/comments/:commentId/edit/` | PATCH | `/api/comments/{commentId}` | 댓글 내용 수정 |
 | 채팅 목록 | `/chats/` | GET | `/api/chats` | 참여 중인 채팅방 목록 |
-| 채팅방 | `/chats/:chatId/` | GET | `/api/chats/{chat_id}/messages` | 채팅 메시지 목록 조회 |
-| 채팅방 | `/chats/:chatId/` | POST | `/api/chats/{chat_id}/messages` | 채팅 메시지 전송 |
+| 채팅방 | `/chats/:chatId/` | GET | `/api/chats/{chatId}/messages` | 채팅 메시지 목록 조회 |
+| 채팅방 | `/chats/:chatId/` | POST | `/api/chats/{chatId}/messages` | 채팅 메시지 전송 |
 
-### 2. 별도 페이지가 필요하지 않은 FastAPI 엔드포인트
+### 2. 별도 페이지가 필요하지 않은 API 엔드포인트
 
 기존 React 페이지 안에서 버튼이나 입력 폼으로 처리할 수 있는 기능입니다.
 
-| 기능 | React 사용 페이지 | HTTP Method | FastAPI 엔드포인트 |
+| 기능 | React 사용 페이지 | HTTP Method | API 엔드포인트 |
 |---|---|---|---|
-| 관심 상품 등록 | 상품 상세 | POST | `/api/products/{product_id}/wish` |
-| 관심 상품 취소 | 상품 상세, 관심 상품 | DELETE | `/api/products/{product_id}/wish` |
-| 댓글 목록 조회 | 상품 상세 | GET | `/api/products/{product_id}/comments` |
-| 댓글 작성 | 상품 상세 | POST | `/api/products/{product_id}/comments` |
-| 댓글 삭제 | 상품 상세 | DELETE | `/api/comments/{comment_id}` |
-| 상품 이미지 등록 | 상품 등록·수정 | POST | `/api/products/{product_id}/images` |
-| 상품 이미지 삭제 | 상품 수정 | DELETE | `/api/images/{image_id}` |
-| 채팅방 생성 | 상품 상세 | POST | `/api/products/{product_id}/chats` |
-| 채팅방 정보 조회 | 채팅방 | GET | `/api/chats/{chat_id}` |
+| 관심 상품 등록 | 상품 상세 | POST | `/api/products/{productId}/wish` |
+| 관심 상품 취소 | 상품 상세, 관심 상품 | DELETE | `/api/products/{productId}/wish` |
+| 댓글 목록 조회 | 상품 상세 | GET | `/api/products/{productId}/comments` |
+| 댓글 작성 | 상품 상세 | POST | `/api/products/{productId}/comments` |
+| 댓글 삭제 | 상품 상세 | DELETE | `/api/comments/{commentId}` |
+| 상품 이미지 등록 | 상품 등록·수정 | POST | `/api/products/{productId}/images` |
+| 상품 이미지 삭제 | 상품 수정 | DELETE | `/api/images/{imageId}` |
+| 채팅방 생성 | 상품 상세 | POST | `/api/products/{productId}/chats` |
+| 채팅방 정보 조회 | 채팅방 | GET | `/api/chats/{chatId}` |
 
 ### 3. HTTP Method별 기능 구분
 
@@ -76,11 +76,11 @@ Market Board는 개인 간 중고 물품 거래를 지원하는 웹 기반 게�
 
 ### 4. URL 파라미터 표기 방식
 
-| 구분 | React Router | FastAPI |
+| 구분 | React Router | Spring Boot (`@PathVariable`) |
 |---|---|---|
-| 상품 ID | `:productId` | `{product_id}` |
-| 댓글 ID | `:commentId` | `{comment_id}` |
-| 채팅방 ID | `:chatId` | `{chat_id}` |
+| 상품 ID | `:productId` | `{productId}` |
+| 댓글 ID | `:commentId` | `{commentId}` |
+| 채팅방 ID | `:chatId` | `{chatId}` |
 | 실제 URL 예시 | `/products/1/` | `/api/products/1` |
 | 역할 | 페이지 컴포넌트 선택 | API 함수 실행 및 데이터 처리 |
 
@@ -244,14 +244,14 @@ Market Board는 개인 간 중고 물품 거래를 지원하는 웹 기반 게�
 |---|---|---|
 | 아키텍처 | 프론트엔드·백엔드 분리 | 클라이언트와 서버 독립 운영 |
 | 프론트엔드 | React | UI 구성, 페이지 라우팅, 사용자 상호작용 |
-| 백엔드 | FastAPI | REST API, 인증·인가, 비즈니스 로직 |
+| 백엔드 | Kotlin + Spring Boot (Spring Data JPA, Flyway) | REST API, 인증·인가, 비즈니스 로직 |
 | 데이터베이스 | PostgreSQL | 관계형 데이터 저장 및 관리 |
 | 인증 | JWT | Access Token 기반 사용자 인증 |
 
 ## 추천 개발 순서
 1단계. 프로젝트 초기 설정 및 개발 환경 구성
 
-GitHub 저장소, React, FastAPI, PostgreSQL 설정 및 프론트엔드·백엔드 연결 확인
+GitHub 저장소, React, Spring Boot, PostgreSQL 설정 및 프론트엔드·백엔드 연결 확인
 
 
 
