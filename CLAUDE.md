@@ -95,7 +95,7 @@ backend/app/
 | API 경로 | `/api/` + 복수형 명사, kebab-case, 경로 변수는 `{snake_case}` | `/api/products/{product_id}` |
 | React 컴포넌트 파일 | `PascalCase.jsx` | `ProductDetail.jsx` |
 | 환경변수 | `UPPER_SNAKE_CASE` | `DATABASE_URL`, `JWT_SECRET` |
-| Git 브랜치 | `feat/…`(앱 기능), `infra/…`(인프라), `fix/…`, `docs/…` | `infra/step-1-repo-base` |
+| Git 브랜치 | `main`에서 따서 `<영역>/<영문-설명>`: `feat/`(앱 기능), `infra/`(인프라), `fix/`, `docs/`. PR 병합 후 삭제 | `infra/step-1-repo-base` |
 | 커밋 메시지 | `영역: 무엇을` 한 줄 요약 | `infra: CLAUDE.md와 환경변수 예시 추가` |
 
 ## 5. 금지 규칙
@@ -106,7 +106,8 @@ backend/app/
 - **데이터를 지우는 migration·명령은 사용자 승인 후에만** (`DROP`, `down -v`, 볼륨 삭제 등).
 - **SQLite 등 가짜 DB로 테스트 대체 금지**: 테스트는 진짜 PostgreSQL로.
 - **새 production 의존성 추가는 먼저 묻는다**: 이유와 대안을 설명한 뒤 승인받고 추가.
-- **`main`에 직접 커밋·푸시 금지**: 브랜치 → PR → 병합. (첫 커밋만 예외)
+- **`main`에 직접 커밋·푸시 금지** (GitHub flow): 작업 전 현재 브랜치가 `main`이 아닌지 확인한다.
+  `main`에서 작업 브랜치를 따서 커밋하고, PR로 `main`에 병합한다. `main`은 항상 동작하는 상태로 유지한다.
 
 ## 6. 변경 범위별 검증
 
